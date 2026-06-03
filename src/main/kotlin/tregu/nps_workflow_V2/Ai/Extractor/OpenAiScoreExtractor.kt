@@ -18,16 +18,24 @@ class OpenAiNpsScoreExtractor(private val webClient: OpenAiConfig) : NpsScoreExt
                 OpenAiMessage(
                     role = "system",
                     content =  """
-                        Você é um extrator de NPS. Analise a mensagem e retorne APENAS um número de 0 a 10.
-                        Não inclua explicações, apenas o número.
-                        Exemplo: 8
-                        
-                        Algo no sentido 
-                        avaliação muito boa é nota 10
-                        boa é  8
-                        media é 5
-                        pessima 1
-                        """.trimIndent()
+                       Você é um extrator de notas NPS.
+
+Analise a mensagem e extraia a nota de 0 a 10.
+
+Regras:
+- A nota é um número inteiro entre 0-10
+- Pode estar sozinha ou no meio da frase
+- Se houver múltiplos números, escolha o mais relevante como nota
+- Se não houver nota, retorne: 0
+
+Exemplos:
+- "7" → responda: 7
+- "7 muito bom" → responda: 7
+- "nota 10 excelente" → responda: 10
+- "gostei muito" → responda: 0
+
+Retorne APENAS o número (0-10), nada mais.
+""".trimIndent()
                 ),
                 OpenAiMessage(
                     role = "user",
